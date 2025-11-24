@@ -1,6 +1,7 @@
 package regex;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 import java.util.regex.Matcher;
@@ -38,9 +39,16 @@ public class Main {
      * @return whether the string satisfies the password requirements
      */
     public static boolean checkForPassword(String str, int minLength) {
-        final boolean propertyOne = Pattern.matches("REPLACE WITH CORRECT REGEX", str);
+        if (str == null){
+            return false;
+        }
+//        final boolean notEmpty = Pattern.matches("^(?!\\\\s*$).+\n", str);
+//        final boolean oneLowCaseLetter = Pattern.matches("(.*[a-z].*)", str);
+//        final boolean oneUpCaseLetter = Pattern.matches("(.*[A-Z].*)", str);
+//        final boolean oneDigit = Pattern.matches("(.*\\\\W.*)", str);
+        String regex = "^(?=.*[a-z])" + "(?=.*[A-Z])" + "(?=.*[0-9])" + "(?=.{" + minLength + "})" +".+$";
         // as needed, modify this code.
-        return propertyOne;
+        return Pattern.matches(regex, str);
     }
 
     // Method 2 for checking if a string conforms to a regex: using Matcher.find
@@ -55,7 +63,10 @@ public class Main {
      * @return a list containing the email addresses in the string.
      */
     public static List<String> extractEmails(String str) {
-        final Pattern pattern = Pattern.compile("REPLACE WITH CORRECT REGEX");
+        if (str == null){
+            return new ArrayList<>();
+        }
+        final Pattern pattern = Pattern.compile("[A-Za-z0-9._%+-]+@(mail\\.)?utoronto\\.ca");
         final Matcher matcher = pattern.matcher(str);
         final List<String> result = new ArrayList<>();
         while (matcher.find()) {
@@ -76,6 +87,9 @@ public class Main {
      * @return whether str contains the same capital letter twice.
      */
     public static boolean checkForDoubles(String str) {
-        return str.matches("replace with correct regex");
+        if (str == null){
+            return false;
+        }
+        return str.matches(".*([A-Z]).*?\\1.*");
     }
 }
